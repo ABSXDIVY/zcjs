@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="国家政策智能检索系统 - 系统能力测试" />
+    <meta name="keywords" content="政策检索,系统测试,能力评估,性能测试" />
+    <title>系统能力测试 - 国家政策智能检索系统</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-container">
+        <div class="header-left">
+          <h1 class="logo">📊 系统能力测试</h1>
+          <p class="subtitle">标准化测试用例 · 性能评估 · 能力验证</p>
+        </div>
+        <div class="header-right">
+          <nav class="nav-tabs">
+              <a href="./index.html" class="nav-tab">政策检索</a>
+              <button class="nav-tab active">系统测试</button>
+            </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <div class="main-container">
+        <!-- 左侧主内容区 -->
+        <div class="content-left">
+          <!-- 隐藏的搜索表单 -->
+          <form id="searchForm" style="display: none;">
+            <input id="query" type="text" />
+          </form>
+          
+          <div class="benchmark-tests">
+            <h3>📊 系统能力测试</h3>
+            <p class="benchmark-desc">通过标准化测试用例验证系统的各项能力表现，包括政策准确性、语义理解、时间精度和地方政策识别等核心功能。</p>
+            
+            <div class="test-categories">
+              <div class="test-category">
+                <h4>🎯 基础政策准确性</h4>
+                <p class="category-desc">测试政策核心条款的精确匹配能力</p>
+                <div class="test-items">
+                  <span class="test-item" data-query="国家数据局2025年计划推出哪些数据领域的新制度？">数据领域新制度</span>
+                  <span class="test-item" data-query="1880亿元超长期特别国债补助资金支持哪些领域的设备更新？">设备更新补助领域</span>
+                </div>
+              </div>
+              
+              <div class="test-category">
+                <h4>🧠 语义理解能力</h4>
+                <p class="category-desc">测试自然语言表达与政策术语的转换能力</p>
+                <div class="test-items">
+                  <span class="test-item" data-query="小工厂更新机器能申请政府补贴吗？">小工厂设备补贴</span>
+                  <span class="test-item" data-query="企业数据资产入表需要满足哪些条件？">数据资产入表条件</span>
+                </div>
+              </div>
+              
+              <div class="test-category">
+                <h4>⏰ 时间精度测试</h4>
+                <p class="category-desc">验证政策时效性与时间区间过滤能力</p>
+                <div class="test-items">
+                  <span class="test-item" data-query="国家数据局2024年出台了哪些数据政策？">2024年数据政策</span>
+                  <span class="test-item" data-query="2025年8月国家发改委发布了哪些资金安排政策？">2025年8月资金政策</span>
+                </div>
+              </div>
+              
+              <div class="test-category">
+                <h4>🏛️ 地方政策识别</h4>
+                <p class="category-desc">验证地方政策与中央政策的区分能力</p>
+                <div class="test-items">
+                  <span class="test-item" data-query="江苏企业在数据知识产权登记时有哪些激励政策？">江苏数据知识产权</span>
+                  <span class="test-item" data-query="上海市算力券政策中企业租用智能算力可获多少比例补贴？">上海算力券补贴</span>
+                </div>
+              </div>
+              
+              <div class="test-category">
+                <h4>🔗 跨部门政策关联</h4>
+                <p class="category-desc">检验多部门协同政策的整合能力</p>
+                <div class="test-items">
+                  <span class="test-item" data-query="企业数据资产入表需要满足哪些条件？">数据资产入表条件</span>
+                  <span class="test-item" data-query="数据流通安全治理典型案例申报截止时间是什么时候？">安全治理申报</span>
+                </div>
+              </div>
+              
+              <div class="test-category">
+                <h4>📈 政策动态与执行</h4>
+                <p class="category-desc">考察实时政策落地信息的捕捉能力</p>
+                <div class="test-items">
+                  <span class="test-item" data-query="国家数据流通基础设施目前覆盖了多少城市？">数据流通基础设施</span>
+                  <span class="test-item" data-query="数据流通安全治理典型案例申报截止时间是什么时候？">申报截止时间</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 测试结果区域 -->
+          <section class="result">
+            <div class="toolbar">
+              <span id="status">就绪</span>
+              <div class="spacer"></div>
+              <button id="copyBtn" type="button" class="secondary">📋 复制结果</button>
+              <button id="cancelBtn" type="button" class="secondary">❌ 取消</button>
+            </div>
+            <div id="output" class="output" spellcheck="false"></div>
+
+          </section>
+        </div>
+
+        <!-- 右侧边栏 -->
+        <aside class="sidebar">
+          <div class="test-info">
+            <h3>📋 测试说明</h3>
+            <div class="info-item">
+              <span class="info-label">测试目的：</span>
+              <span class="info-value">验证系统能力</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">测试类型：</span>
+              <span class="info-value">功能测试</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">覆盖范围：</span>
+              <span class="info-value">6大能力</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">测试用例：</span>
+              <span class="info-value">12个</span>
+            </div>
+          </div>
+
+          <div class="test-stats">
+            <h3>📊 测试统计</h3>
+            <div class="stat-item">
+              <span class="stat-label">已完成：</span>
+              <span class="stat-value" id="completed">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">成功率：</span>
+              <span class="stat-value" id="success-rate">0%</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">平均响应：</span>
+              <span class="stat-value" id="avg-response">0s</span>
+            </div>
+          </div>
+
+          <div class="quick-actions">
+            <h3>⚡ 快速操作</h3>
+            <button class="action-btn" id="clearResults">🗑️ 清空结果</button>
+            <button class="action-btn" id="exportResults">📤 导出报告</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>测试系统</h4>
+            <p>专业的系统能力测试平台，确保政策检索系统的准确性和可靠性</p>
+          </div>
+          <div class="footer-section">
+            <h4>测试标准</h4>
+            <p>基于行业标准制定的测试用例，全面评估系统各项能力</p>
+          </div>
+          <div class="footer-section">
+            <h4>技术支持</h4>
+            <p>如有测试相关问题，请联系技术支持团队</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 国家政策智能检索系统. 保留所有权利.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

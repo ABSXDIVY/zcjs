@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="国家政策智能检索系统 - 提供精准的政策查询和智能分析服务" />
+    <meta name="keywords" content="政策检索,国家政策,数据政策,政策查询,智能搜索" />
+    <title>国家政策智能检索系统</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-container">
+        <div class="header-left">
+          <h1 class="logo">📋 国家政策智能检索系统</h1>
+          <p class="subtitle">精准检索 · 智能分析 · 权威解读</p>
+        </div>
+        <div class="header-right">
+          <nav class="nav-tabs">
+              <button class="nav-tab active">政策检索</button>
+              <a href="./benchmark.html" class="nav-tab">系统测试</a>
+            </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <div class="main-container">
+                 <!-- 左侧主内容区 -->
+         <div class="content-left">
+           <section class="search">
+             <form id="searchForm">
+               <input id="query" type="text" placeholder="请输入您要查询的政策内容..." required />
+               <button id="btnSearch" type="submit">🔍 搜索</button>
+             </form>
+           </section>
+
+           <section class="result">
+             <div class="toolbar">
+               <span id="status">就绪</span>
+               <div class="spacer"></div>
+               <button id="copyBtn" type="button" class="secondary">📋 复制结果</button>
+               <button id="cancelBtn" type="button" class="secondary">❌ 取消</button>
+             </div>
+             <div id="output" class="output" spellcheck="false"></div>
+
+           </section>
+         </div>
+
+        <!-- 右侧边栏 -->
+        <aside class="sidebar">
+          <div class="hot-searches">
+            <h3>🔥 热门搜索</h3>
+            <div class="hot-tags">
+              <span class="hot-tag" data-query="数据产权制度">数据产权制度</span>
+              <span class="hot-tag" data-query="新型冠状病毒">新型冠状病毒</span>
+              <span class="hot-tag" data-query="算力券政策">算力券政策</span>
+              <span class="hot-tag" data-query="数据资产入表">数据资产入表</span>
+              <span class="hot-tag" data-query="可信数据空间">可信数据空间</span>
+              <span class="hot-tag" data-query="东数西算工程">东数西算工程</span>
+            </div>
+          </div>
+
+          <div class="system-info">
+            <h3>ℹ️ 系统信息</h3>
+            <div class="info-item">
+              <span class="info-label">数据源：</span>
+              <span class="info-value">国家发改委、数据局等</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">更新频率：</span>
+              <span class="info-value">实时更新</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">覆盖范围：</span>
+              <span class="info-value">全国政策</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>关于系统</h4>
+            <p>国家政策智能检索系统致力于为用户提供精准、及时的政策信息服务</p>
+          </div>
+          <div class="footer-section">
+            <h4>技术支持</h4>
+            <p>基于先进的人工智能技术，提供智能化的政策检索和分析服务</p>
+          </div>
+          <div class="footer-section">
+            <h4>联系方式</h4>
+            <p>如有问题或建议，请联系技术支持团队</p>
+          </div>
+          <div class="footer-section">
+            <h4>数据源官网</h4>
+            <p><a href="http://www.ndrc.gov.cn/" target="_blank">国家发改委</a> | <a href="http://www.samr.gov.cn/" target="_blank">国家市场监督管理总局</a> | <a href="http://www.miit.gov.cn/" target="_blank">工业和信息化部</a> | <a href="http://www.mohrss.gov.cn/" target="_blank">人力资源和社会保障部</a></p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 国家政策智能检索系统. 保留所有权利.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+
+
