@@ -60,13 +60,7 @@ class ProxyingHandler(SimpleHTTPRequestHandler):
         elif self.path.startswith("/proxy"):
             return self._proxy("GET")    
         
-        # 为静态文件添加缓存控制头
-        self.send_response(200)
-        self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
-        self.send_header("Pragma", "no-cache")
-        self.send_header("Expires", "0")
-        
-        # 调用父类方法完成剩余处理
+        # 调用父类方法完成处理
         return super().do_GET()
     
     def do_POST(self):
@@ -130,6 +124,62 @@ class ProxyingHandler(SimpleHTTPRequestHandler):
                     self.wfile.write(chunk)
         finally:
             resp.close()
+    
+    def end_headers(self):
+        """重写end_headers方法，为静态文件添加缓存控制头"""
+        # 只有在处理静态文件时才添加缓存头
+        if not self.path.startswith(("/api/", "/proxy")):
+            self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+            self.send_header("Pragma", "no-cache")
+            self.send_header("Expires", "0")
+        super().end_headers()
+    
+    def translate_path(self, path):
+        """重写路径转换方法，将请求映射到正确的src子目录"""
+        # 首先调用父类方法获取基本路径
+        path = super().translate_path(path)
+        
+        # 获取当前工作目录
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        
+        # 如果请求的是HTML文件，映射到src/html目录
+        if path.endswith('.html'):
+            html_dir = os.path.join(base_dir, 'src', 'html')
+            if os.path.exists(html_dir):
+                filename = os.path.basename(path)
+                new_path = os.path.join(html_dir, filename)
+                if os.path.exists(new_path):
+                    return new_path
+        
+        # 如果请求的是CSS文件，映射到src/css目录
+        elif path.endswith('.css'):
+            css_dir = os.path.join(base_dir, 'src', 'css')
+            if os.path.exists(css_dir):
+                filename = os.path.basename(path)
+                new_path = os.path.join(css_dir, filename)
+                if os.path.exists(new_path):
+                    return new_path
+        
+        # 如果请求的是JS文件，映射到src/js目录
+        elif path.endswith('.js'):
+            js_dir = os.path.join(base_dir, 'src', 'js')
+            if os.path.exists(js_dir):
+                filename = os.path.basename(path)
+                new_path = os.path.join(js_dir, filename)
+                if os.path.exists(new_path):
+                    return new_path
+        
+        # 如果请求的是图片或其他静态资源，映射到src/assets目录
+        elif any(path.endswith(ext) for ext in ['.png', '.jpg', '.jpeg', '.gif', '.ico', '.svg']):
+            assets_dir = os.path.join(base_dir, 'src', 'assets')
+            if os.path.exists(assets_dir):
+                filename = os.path.basename(path)
+                new_path = os.path.join(assets_dir, filename)
+                if os.path.exists(new_path):
+                    return new_path
+        
+        # 默认返回原始路径
+        return path
     
     def _serve_config(self):
         """提供配置信息的API端点"""
