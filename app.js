@@ -1,4 +1,5 @@
 /* global fetch, TextDecoder */
+
 (function () {
   const state = {
     controller: null,
@@ -16,12 +17,75 @@
     copyBtn: document.querySelector('#copyBtn'),
   };
 
-     // 固定配置 - 使用本地代理避免CORS
-   const CONFIG = {
-     baseUrl: 'http://localhost:8000/proxy',  // 通过本地代理
-     apiKey: 'application-ace0a5de43274010805b906e93858387',
-     csrfToken: 'BVENCq9RviQSMG0gG6UC8Yxustm5JzA0LsdgQIomrieUN1hWrtWTGkqv7tSvkkQU',
-   };
+  // 监听配置更新消息
+  window.addEventListener('message', function(event) {
+    if (event.data.type === 'configUpdated') {
+      console.log('配置已更新', event.data.config);
+      // 更新配置
+      CONFIG = {
+        ...CONFIG,
+        ...event.data.config
+      };
+      console.log('配置已重新加载');
+    }
+  });
+
+  // 初始化函数 - 从后端API获取配置
+  async function initConfig() {
+    try {
+      const response = await fetch('/api/config');
+      if (response.ok) {
+        const config = await response.json();
+        CONFIG = {
+          baseUrl: 'http://localhost:8000/proxy',  // 固定使用本地代理
+          apiKey: config.apiKey || '',
+          csrfToken: config.csrfToken || ''
+        };
+        console.log('配置加载成功:', CONFIG);
+      } else {
+        throw new Error('配置加载失败: ' + response.status);
+      }
+    } catch (error) {
+      console.error('初始化配置失败:', error);
+      // 使用默认配置作为后备
+      CONFIG = {
+        baseUrl: 'http://localhost:8000/proxy',
+        apiKey: '',
+        csrfToken: ''
+      };
+    }
+  }
+
+
+
+  // 实现点击output容器触发内部链接点击的功能
+  if (el.output) {
+    el.output.addEventListener('click', function(e) {
+      // 检查点击是否直接发生在链接上
+      if (e.target.tagName === 'A') return;
+
+      // 查找容器内的第一个链接
+      const firstLink = this.querySelector('a');
+      if (firstLink) {
+        // 模拟点击链接
+        e.preventDefault();
+        firstLink.click();
+      }
+    });
+  }
+
+  // 配置变量（将在初始化时从后端API获取）
+  let CONFIG = {
+    baseUrl: '',
+    apiKey: '',
+    csrfToken: ''
+  };
+
+  // 页面加载完成后初始化配置
+  document.addEventListener('DOMContentLoaded', async function() {
+    await initConfig();
+    console.log('配置初始化完成');
+  });
 
   // 热门搜索点击事件
   document.querySelectorAll('.hot-tag').forEach(tag => {

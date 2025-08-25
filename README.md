@@ -53,6 +53,11 @@
 - 静态文件服务：提供HTML、CSS和JavaScript文件的访问
 - 反向代理：将`/proxy`路径的请求转发到指定的后端API
 
+### 4. 系统设置功能
+- 通过`settings.html`访问系统设置页面
+- 支持配置文件选择和系统参数自定义
+- 设置自动保存并应用于整个系统
+
 ## 项目结构
 ```
 web/
@@ -60,6 +65,8 @@ web/
 ├── style.css            # 样式文件
 ├── app.js               # 主页面JavaScript逻辑
 ├── benchmark.html       # 系统测试页面
+├── settings.html        # 系统设置页面
+├── settings.js          # 设置页面JavaScript逻辑
 ├── start_server.py      # 本地服务器代码
 ├── requirements.txt     # 项目依赖
 └── README.md            # 使用文档

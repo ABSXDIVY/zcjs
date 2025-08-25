@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="国家政策智能检索系统 - API设置页面" />
+    <meta name="keywords" content="API设置,配置管理,系统设置" />
+    <title>API设置 - 国家政策智能检索系统</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>" />
+    <style>
+        .settings-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: var(--panel);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+        }
+        
+        .settings-container h1 {
+            color: var(--text);
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+        
+        .settings-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .form-group input {
+            padding: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s ease;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .form-group input:disabled {
+            background-color: #f8fafc;
+            color: var(--muted);
+            cursor: not-allowed;
+        }
+        
+        .btn-save {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        
+        .btn-save:hover {
+            background: var(--primary-700);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+        
+        .btn-save:active {
+            transform: translateY(0);
+        }
+        
+        .current-config {
+            background: var(--panel);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+        
+        .profile-selection {
+            margin-bottom: 1.5rem;
+        }
+        
+        .profile-selection label {
+            font-weight: 600;
+            color: var(--text);
+            margin-right: 0.5rem;
+        }
+        
+        .profile-selection select {
+            padding: 0.5rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+            min-width: 150px;
+            width: 100%;
+            max-width: 350px;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .profile-selection {
+                display: flex;
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+            
+            .profile-selection select {
+                max-width: 100%;
+            }
+            
+            .profile-selection button {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .settings-container {
+                padding: 1rem;
+                margin: 1rem;
+            }
+            
+            .form-group input {
+                padding: 0.5rem;
+            }
+            
+            .btn-save {
+                padding: 0.75rem 1rem;
+            }
+        }
+        
+        .profile-selection button {
+            margin-left: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        .current-config h3 {
+            margin-top: 0;
+            color: var(--text);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+        }
+        
+        .config-info p {
+            margin: 0.5rem 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .config-info strong {
+            min-width: 80px;
+            color: var(--text);
+        }
+        
+        .help-text {
+            color: var(--muted);
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+        
+        .status-message {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-container">
+        <div class="header-left">
+          <h1 class="logo">📋 API设置</h1>
+          <p class="subtitle">配置管理 · 系统参数</p>
+        </div>
+        <div class="header-right">
+          <nav class="nav-tabs">
+              <a href="./index.html" class="nav-tab">政策检索</a>
+              <a href="./benchmark.html" class="nav-tab">系统测试</a>
+              <a href="./settings.html" class="nav-tab active">⚙️ 设置</a>
+            </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <div class="main-container">
+        <div class="content-left">
+          <div class="settings-container">
+        <h1>API设置</h1>
+        
+        <div class="current-config">
+            <div class="profile-selection">
+                <label for="profileSelect">选择API配置:</label>
+                <select id="profileSelect"></select>
+                <button id="switchProfileBtn">切换</button>
+            </div>
+            
+            <h3>当前配置</h3>
+            <div class="config-info">
+                <p><strong>API密钥:</strong> <span id="currentApiKey">加载中...</span></p>
+                <p><strong>CSRF令牌:</strong> <span id="currentCsrfToken">加载中...</span></p>
+                <p><strong>基础URL:</strong> <span id="currentBaseUrl">加载中...</span></p>
+            </div>
+        </div>
+        
+        <form class="settings-form" id="settingsForm">
+            <h3>修改配置</h3>
+            <div class="form-group">
+                <label for="profileName">配置名称</label>
+                <input type="text" id="profileName" name="profileName" placeholder="输入配置名称">
+            </div>
+            
+            <div class="form-group">
+                <label for="apiKey">API密钥</label>
+                <input type="text" id="apiKey" name="apiKey" placeholder="输入新的API密钥">
+            </div>
+            
+            <div class="form-group">
+                <label for="csrfToken">CSRF令牌</label>
+                <input type="text" id="csrfToken" name="csrfToken" placeholder="输入CSRF令牌">
+            </div>
+            
+            <div class="form-group">
+                <label for="baseUrl">基础URL</label>
+                <input type="text" id="baseUrl" name="baseUrl" placeholder="输入基础URL">
+            </div>
+            
+            <div style="display: flex; gap: 1rem;">
+                <button type="submit" class="btn-save">保存配置</button>
+                <button type="button" id="addProfileBtn" class="btn-save">添加新配置</button>
+            </div>
+        </form>
+        
+        <div id="statusMessage" class="status-message" style="display: none;"></div>
+  </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>关于系统</h4>
+            <p>国家政策智能检索系统致力于为用户提供精准、及时的政策信息服务</p>
+          </div>
+          <div class="footer-section">
+            <h4>技术支持</h4>
+            <p>基于先进的人工智能技术，提供智能化的政策检索和分析服务</p>
+          </div>
+          <div class="footer-section">
+            <h4>联系方式</h4>
+            <p>如有问题或建议，请联系技术支持团队</p>
+          </div>
+          <div class="footer-section">
+            <h4>数据源官网</h4>
+            <p>
+              <a href="http://www.ndrc.gov.cn/" target="_blank">国家发改委</a></br>
+              <a href="http://www.samr.gov.cn/" target="_blank">国家市场监督管理总局</a></br>
+              <a href="http://www.miit.gov.cn/" target="_blank">工业和信息化部</a></br>
+              <a href="http://www.mohrss.gov.cn/" target="_blank">人力资源和社会保障部</a>
+            </p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 国家政策智能检索系统. 保留所有权利.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./settings.js"></script>
+  </body>
+</html>

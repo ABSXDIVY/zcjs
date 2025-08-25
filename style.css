@@ -11,6 +11,80 @@
   --error: #dc2626;
 }
 
+/* Main Content */
+.main {
+  flex: 1;
+  padding: 2rem 0;
+}
+
+.main-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+}
+
+.content-left {
+  flex: 1;
+}
+
+/* Footer */
+.footer {
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+  padding: 2rem 0;
+  margin-top: auto;
+}
+
+.footer-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 200px;
+}
+
+.footer-section h4 {
+  color: var(--text);
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.footer-section p {
+  color: var(--muted);
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+.footer-section a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.footer-section a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
 * { box-sizing: border-box; }
 html, body { height: 100%; }
 body {
@@ -47,6 +121,27 @@ body {
   margin: 0;
   color: var(--text);
   font-weight: 600;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.settings-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+}
+
+.settings-btn:hover {
+  background: var(--primary-700);
 }
 
 .subtitle {
@@ -194,7 +289,6 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 .system-info .info-value a:hover,
 .footer-section a:hover {
   color: var(--primary-700);
-  text-decoration: underline;
 }
 
 /* 跑分测试样式 */
@@ -284,7 +378,6 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 
 .output a:hover {
   border-bottom-color: var(--primary);
-  text-decoration: underline;
 }
 
 .output a:visited {
@@ -370,7 +463,6 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 
 .policy-link a:hover {
   border-bottom-color: var(--primary);
-  text-decoration: underline;
 }
 
 /* 政策解读样式 */

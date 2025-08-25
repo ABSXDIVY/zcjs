@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 import webbrowser
@@ -21,19 +22,67 @@ except Exception as e:
 
 class ProxyingHandler(SimpleHTTPRequestHandler):
     server_version = "DevServer/1.0"
+    
+    def __init__(self, *args, **kwargs):
+        self.config = self._load_config()
+        super().__init__(*args, **kwargs)
+    
+    def _load_config(self):
+        config_path = os.path.join(os.path.dirname(__file__), "config.json")
+        try:
+            with open(config_path, 'r', encoding='utf-8') as f:
+                config = json.load(f)
+                # 确保配置结构正确
+                if "api_profiles" not in config:
+                    # 兼容旧配置格式
+                    config = {
+                        "current_profile": "default",
+                        "api_profiles": {
+                            "default": config
+                        }
+                    }
+                return config
+        except FileNotFoundError:
+            return {
+                "current_profile": "default",
+                "api_profiles": {
+                    "default": {
+                        "apiKey": "",
+                        "csrfToken": "",
+                        "baseUrl": "http://172.16.0.114:8080/chat/api"
+                    }
+                }
+            }
 
     def do_GET(self):
-        if self.path.startswith("/proxy"):
+        if self.path == "/api/config":
+            return self._serve_config()
+        elif self.path.startswith("/proxy"):
             return self._proxy("GET")    
+        
+        # 为静态文件添加缓存控制头
+        self.send_response(200)
+        self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+        self.send_header("Pragma", "no-cache")
+        self.send_header("Expires", "0")
+        
+        # 调用父类方法完成剩余处理
         return super().do_GET()
-
-    def do_POST(self):  # noqa: N802
-        if self.path.startswith("/proxy"):                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+    
+    def do_POST(self):
+        if self.path == "/api/config":
+            return self._update_config()
+        elif self.path.startswith("/proxy"):
             return self._proxy("POST")
         return super().do_POST()
 
     def _proxy(self, method: str) -> None:
-        target_base = "http://172.16.0.114:8080/chat/api"  # 硬编码目标地址
+        # 获取当前选中的配置
+        current_profile = self.config.get("current_profile", "default")
+        profiles = self.config.get("api_profiles", {})
+        current_config = profiles.get(current_profile, {})
+        
+        target_base = current_config.get("baseUrl", "http://172.16.0.114:8080/chat/api")
         
         # 将 /proxy/... 映射到目标，如 /proxy/open -> {target_base}/open
         upstream_path = self.path[len("/proxy"):]
@@ -52,6 +101,10 @@ class ProxyingHandler(SimpleHTTPRequestHandler):
             "accept": self.headers.get("accept", "application/json"),
             "content-type": self.headers.get("content-type", "application/json"),
         }
+        # 使用配置中的API密钥和CSRF令牌
+        headers["Authorization"] = f"Bearer {current_config.get('apiKey', '')}"
+        headers["X-CSRFTOKEN"] = current_config.get("csrfToken", "")
+        
         for k in ("authorization", "AUTHORIZATION", "x-api-key", "X-API-Key", "x-csrftoken", "X-CSRFTOKEN"):
             if k in self.headers:
                 headers[k] = self.headers[k]
@@ -77,6 +130,113 @@ class ProxyingHandler(SimpleHTTPRequestHandler):
                     self.wfile.write(chunk)
         finally:
             resp.close()
+    
+    def _serve_config(self):
+        """提供配置信息的API端点"""
+        print("收到配置API请求")
+        self.send_response(200)
+        self.send_header("Content-type", "application/json")
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.end_headers()
+        
+        current_profile = self.config.get("current_profile", "default")
+        profiles = self.config.get("api_profiles", {})
+        current_config = profiles.get(current_profile, {})
+        
+        print(f"当前配置: {current_profile}")
+        print(f"配置数量: {len(profiles) if profiles else 0}")
+        
+        config_data = {
+            "current_profile": current_profile,
+            "api_profiles": profiles,
+            "apiKey": current_config.get("apiKey", ""),
+            "csrfToken": current_config.get("csrfToken", ""),
+            "baseUrl": current_config.get("baseUrl", "http://172.16.0.114:8080/chat/api")
+        }
+        
+        # 打印返回的配置数据（不包含敏感信息）
+        safe_config = {
+            "current_profile": current_profile,
+            "api_profiles_count": len(profiles) if profiles else 0,
+            "baseUrl": config_data["baseUrl"]
+        }
+        print(f"返回配置数据: {json.dumps(safe_config)}")
+        
+        self.wfile.write(json.dumps(config_data).encode("utf-8"))
+    
+    def _update_config(self):
+        """更新配置信息"""
+        try:
+            content_length = int(self.headers.get('Content-Length', 0))
+            post_data = self.rfile.read(content_length)
+            new_config = json.loads(post_data.decode('utf-8'))
+            
+            # 处理切换配置请求
+            if "switch_profile" in new_config:
+                profile_name = new_config["switch_profile"]
+                if profile_name in self.config.get("api_profiles", {}):
+                    self.config["current_profile"] = profile_name
+                    message = f"已切换到配置: {profile_name}"
+                else:
+                    self.send_response(400)
+                    self.send_header("Content-type", "application/json")
+                    self.send_header("Access-Control-Allow-Origin", "*")
+                    self.end_headers()
+                    self.wfile.write(json.dumps({"error": f"配置 '{profile_name}' 不存在"}).encode("utf-8"))
+                    return
+            # 处理更新配置请求
+            elif "update_profile" in new_config and "profile_name" in new_config:
+                profile_name = new_config["profile_name"]
+                profile_data = new_config["update_profile"]
+                if "api_profiles" not in self.config:
+                    self.config["api_profiles"] = {}
+                self.config["api_profiles"][profile_name] = profile_data
+                self.config["current_profile"] = profile_name
+                message = f"已更新配置: {profile_name}"
+            # 处理添加新配置请求
+            elif "add_profile" in new_config and "profile_name" in new_config:
+                profile_name = new_config["profile_name"]
+                profile_data = new_config["add_profile"]
+                if "api_profiles" not in self.config:
+                    self.config["api_profiles"] = {}
+                if profile_name in self.config["api_profiles"]:
+                    self.send_response(400)
+                    self.send_header("Content-type", "application/json")
+                    self.send_header("Access-Control-Allow-Origin", "*")
+                    self.end_headers()
+                    self.wfile.write(json.dumps({"error": f"配置 '{profile_name}' 已存在"}).encode("utf-8"))
+                    return
+                self.config["api_profiles"][profile_name] = profile_data
+                self.config["current_profile"] = profile_name
+                message = f"已添加配置: {profile_name}"
+            else:
+                # 兼容旧格式更新
+                current_profile = self.config.get("current_profile", "default")
+                if "api_profiles" not in self.config:
+                    self.config["api_profiles"] = {}
+                if current_profile not in self.config["api_profiles"]:
+                    self.config["api_profiles"][current_profile] = {}
+                self.config["api_profiles"][current_profile].update(new_config)
+                message = "已更新当前配置"
+            
+            # 保存到文件
+            config_path = os.path.join(os.path.dirname(__file__), "config.json")
+            with open(config_path, 'w', encoding='utf-8') as f:
+                json.dump(self.config, f, indent=2, ensure_ascii=False)
+            
+            self.send_response(200)
+            self.send_header("Content-type", "application/json")
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.end_headers()
+            self.wfile.write(json.dumps({"message": message}).encode("utf-8"))
+            
+        except Exception as e:
+            self.send_response(500)
+            self.send_header("Content-type", "application/json")
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.end_headers()
+            self.wfile.write(json.dumps({"error": str(e)}).encode("utf-8"))
+
 
 
 def main(argv: list[str] | None = None) -> int:
