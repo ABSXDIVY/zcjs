@@ -291,7 +291,7 @@ class ProxyingHandler(SimpleHTTPRequestHandler):
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="本地静态服务器（含反向代理）")
-    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--port", type=int, default=12121)
     args = parser.parse_args(argv)
 
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
