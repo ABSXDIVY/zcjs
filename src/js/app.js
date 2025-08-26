@@ -37,7 +37,7 @@
       if (response.ok) {
         const config = await response.json();
         CONFIG = {
-          baseUrl: 'http://localhost:8000/proxy',  // 固定使用本地代理
+          baseUrl: 'http://172.16.0.149:12121/proxy',  // 固定使用本地代理
           apiKey: config.apiKey || '',
           csrfToken: config.csrfToken || ''
         };
@@ -49,7 +49,7 @@
       console.error('初始化配置失败:', error);
       // 使用默认配置作为后备
       CONFIG = {
-        baseUrl: 'http://localhost:8000/proxy',
+        baseUrl: 'http://172.16.0.149:12121/proxy',
         apiKey: '',
         csrfToken: ''
       };

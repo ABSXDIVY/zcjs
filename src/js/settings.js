@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', function() {
             update_profile: {
                 apiKey: apiKey,
                 csrfToken: csrfToken,
-                baseUrl: baseUrl || 'http://172.16.0.114:8080/chat/api'
+                baseUrl: baseUrl || 'http://172.16.0.149:12121/proxy'
             }
         };
         
@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', function() {
             add_profile: {
                 apiKey: apiKey,
                 csrfToken: csrfToken,
-                baseUrl: baseUrl || 'http://172.16.0.114:8080/chat/api'
+                baseUrl: baseUrl || 'http://172.16.0.149:12121/chat/api'
             }
         };
         

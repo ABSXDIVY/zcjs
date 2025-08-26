@@ -298,7 +298,7 @@ def main(argv: list[str] | None = None) -> int:
     httpd = ThreadingHTTPServer(("0.0.0.0", args.port), ProxyingHandler)
     # 自动打开浏览器到首页
     try:
-        webbrowser.open(f"http://localhost:{args.port}/index.html")
+        webbrowser.open(f"http://172.16.0.149:{args.port}/index.html")
     except Exception as e:
         pass
     
